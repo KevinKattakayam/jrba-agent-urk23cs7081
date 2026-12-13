@@ -78,3 +78,19 @@ def test_should_stop_step_boundary():
     assert agent_utils.should_stop(5, 6, response) is False
     assert agent_utils.should_stop(6, 6, response) is True
     assert agent_utils.should_stop(7, 6, response) is True
+
+
+def test_repeated_call_checks_arguments():
+    previous = {
+        "name": "get_order",
+        "arguments": {"order_id": "KTS1004"}
+    }
+
+    current = {
+        "name": "get_order",
+        "arguments": {"order_id": "KTS1013"}
+    }
+
+    assert agent_utils.is_repeated_call(previous, current) is False
+    assert agent_utils.is_repeated_call(previous, previous) is True
+    assert agent_utils.is_repeated_call(None, current) is False
