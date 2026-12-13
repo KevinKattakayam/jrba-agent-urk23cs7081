@@ -1,4 +1,5 @@
-"""JRBA Task 3 guardrails. AI-assisted draft for student review."""
+"""Input, tool-call, and policy-result guardrails for the support agent."""
+# AI-assisted (OpenAI Codex, GPT-6): implementation in this module.
 
 import json
 import re

@@ -1,4 +1,5 @@
-"""JRBA Task 3 evaluation engine. AI-assisted draft for student review."""
+"""Evaluation runner for the Kurinji Tiffin Service agent."""
+# AI-assisted (OpenAI Codex, GPT-6): implementation in this module.
 
 import argparse
 import json

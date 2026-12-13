@@ -1,4 +1,5 @@
-"""JRBA Task 2 agent. AI-assisted draft for student review."""
+"""Conversation agent and command-line interface for Kurinji Tiffin Service."""
+# AI-assisted (OpenAI Codex, GPT-6): implementation in this module.
 
 import argparse
 import json

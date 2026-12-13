@@ -1,4 +1,5 @@
 """Tokenization and document loading for policy search."""
+# AI-assisted (OpenAI Codex, GPT-6): implementation in this module.
 
 import re
 import sys

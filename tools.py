@@ -1,4 +1,5 @@
-"""JRBA tools. AI-assisted draft for student review."""
+"""Function schemas and data-backed tools for Kurinji Tiffin Service."""
+# AI-assisted (OpenAI Codex, GPT-6): implementation in this module.
 
 import csv
 import json
