@@ -94,3 +94,11 @@ def test_repeated_call_checks_arguments():
     assert agent_utils.is_repeated_call(previous, current) is False
     assert agent_utils.is_repeated_call(previous, previous) is True
     assert agent_utils.is_repeated_call(None, current) is False
+
+
+def test_estimate_tokens_rounds_up():
+    assert agent_utils.estimate_tokens("") == 0
+    assert agent_utils.estimate_tokens("a") == 1
+    assert agent_utils.estimate_tokens("abcd") == 1
+    assert agent_utils.estimate_tokens("abcde") == 2
+    assert agent_utils.estimate_tokens("Where is my order KTS1013?") == 7
