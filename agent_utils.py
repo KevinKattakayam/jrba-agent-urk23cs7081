@@ -9,11 +9,14 @@ def parse_tool_call(text):
     Action: {"name": "get_order", "arguments": {"order_id": "KTS1004"}}
     (it may be inside ```json fences).
     Return (name, arguments), or None if the text has no JSON object."""
+    # AI-assisted (ChatGPT and Codex CLI), checked by me.
     start = text.find("{")
-    end = text.find("}")
-    if start == -1 or end == -1:
+    if start == -1:
         return None
-    data = json.loads(text[start:end + 1])
+    try:
+        data, _ = json.JSONDecoder().raw_decode(text, start)
+    except json.JSONDecodeError:
+        return None
     return data["name"], data.get("arguments", {})
 
 

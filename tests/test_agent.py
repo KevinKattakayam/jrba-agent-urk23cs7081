@@ -41,3 +41,10 @@ def test_should_stop_at_max_steps():
     assert agent_utils.should_stop(6, 6, response)
 
 # ---- my own tests below ----
+
+
+def test_parse_tool_call_nested_json():
+    text = 'Action: {"name": "get_order", "arguments": {"order_id": "KTS1004"}}'
+    assert agent_utils.parse_tool_call(text) == (
+        "get_order", {"order_id": "KTS1004"}
+    )
