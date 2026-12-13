@@ -23,7 +23,12 @@ def parse_tool_call(text):
 def trim_history(messages, max_messages):
     """Keep the system message (always messages[0]) plus the newest
     messages - max_messages in total."""
-    return messages[-max_messages:]
+    # AI-assisted (ChatGPT and Codex CLI), checked by me.
+    if not messages or max_messages <= 0:
+        return []
+    if max_messages == 1:
+        return messages[:1]
+    return messages[:1] + messages[-(max_messages - 1):] if len(messages) > max_messages else messages[:]
 
 
 def should_stop(step, max_steps, response):

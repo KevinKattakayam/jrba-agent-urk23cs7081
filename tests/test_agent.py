@@ -48,3 +48,17 @@ def test_parse_tool_call_nested_json():
     assert agent_utils.parse_tool_call(text) == (
         "get_order", {"order_id": "KTS1004"}
     )
+
+
+def test_trim_history_keeps_system_message():
+    messages = [{"role": "system", "content": "S"}]
+    messages += [
+        {"role": "user", "content": f"m{i}"}
+        for i in range(1, 10)
+    ]
+
+    result = agent_utils.trim_history(messages, 4)
+
+    assert [m["content"] for m in result] == [
+        "S", "m7", "m8", "m9"
+    ]
