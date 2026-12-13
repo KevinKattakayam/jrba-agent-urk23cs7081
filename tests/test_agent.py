@@ -67,3 +67,14 @@ def test_trim_history_keeps_system_message():
 def test_should_stop_when_tool_calls_missing():
     response = {"content": "Hi"}
     assert agent_utils.should_stop(2, 6, response) is True
+
+
+def test_should_stop_step_boundary():
+    response = {
+        "content": "",
+        "tool_calls": [{"name": "get_order", "arguments": {}}]
+    }
+
+    assert agent_utils.should_stop(5, 6, response) is False
+    assert agent_utils.should_stop(6, 6, response) is True
+    assert agent_utils.should_stop(7, 6, response) is True
